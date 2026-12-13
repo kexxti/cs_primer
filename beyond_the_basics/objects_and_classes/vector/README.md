@@ -74,9 +74,9 @@ assert Vec(1, 2) != Vec(1, 2, 3)
 assert Vec(1, 2) != [1, 2]
 ```
 
-Equality uses component equality directly. Approximate comparison belongs in numerical checks.
+Equality uses component equality directly.
 
-Unsupported expressions such as `v + 3` must result in `TypeError`. Operator methods should return `NotImplemented` for operand kinds they do not support, following [Python's operator protocol](https://docs.python.org/3/reference/datamodel.html#emulating-numeric-types). Errors arising inside component operations should propagate.
+Unsupported expressions such as `v + 3` must result in `TypeError`. Operator methods should return `NotImplemented` for operand kinds they do not support.
 
 ### 5. Magnitude
 
@@ -92,11 +92,6 @@ $$
 
 Here, `N` is the supplied component norm.
 
-- The default, `abs`, supports ordinary real and complex numbers.
-- Other component types may provide their own norm through the callable.
-- The caller must supply a valid norm returning nonnegative real values.
-- The empty vector has magnitude `0.0`.
-- Unsupported norm operations propagate their errors.
 
 ### 6. Testing
 
